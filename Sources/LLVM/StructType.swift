@@ -1,5 +1,4 @@
 #if SWIFT_PACKAGE
-import Glibc
 import cllvm
 #endif
 
@@ -103,7 +102,7 @@ public struct StructType: IRType {
     var params = [IRType]()
     let count = Int(LLVMCountStructElementTypes(self.llvm))
     let paramsPtr = UnsafeMutablePointer<LLVMTypeRef?>.allocate(capacity: count)
-    defer { free(paramsPtr) }
+    defer { paramsPtr.deallocate() }
     LLVMGetStructElementTypes(self.llvm, paramsPtr)
     for i in 0..<count {
       let ty = paramsPtr[i]!

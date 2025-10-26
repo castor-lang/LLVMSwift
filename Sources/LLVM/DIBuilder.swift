@@ -784,9 +784,9 @@ extension DIBuilder {
   ///
   /// - Parameters:
   ///   - pointee: The underlying type to which this pointer points.
-  public func buildObjectPointerType(pointee: DIType) -> DIType {
+  public func buildObjectPointerType(pointee: DIType, isImplicit: Bool = false) -> DIType {
     guard let ty = LLVMDIBuilderCreateObjectPointerType(
-      self.llvm, pointee.asMetadata())
+        self.llvm, pointee.asMetadata(), LLVMBool(isImplicit ? 1 : 0))
     else {
       fatalError("Failed to allocate metadata")
     }

@@ -350,15 +350,7 @@ extension Constant {
   ///
   /// - returns: A constant value representing the product of the two operands.
   public static func multiply(_ lhs: Constant<Unsigned>, _ rhs: Constant<Unsigned>, overflowBehavior: OverflowBehavior = .default) -> Constant<Unsigned> {
-
-    switch overflowBehavior {
-    case .noSignedWrap:
-      return Constant<Unsigned>(llvm: LLVMConstNSWMul(lhs.llvm, rhs.llvm))
-    case .noUnsignedWrap:
-      return Constant<Unsigned>(llvm: LLVMConstNUWMul(lhs.llvm, rhs.llvm))
-    case .default:
-      return Constant<Unsigned>(llvm: LLVMConstMul(lhs.llvm, rhs.llvm))
-    }
+    fatalError("Unsupported")
   }
 
   /// Creates a constant multiply operation with the given values as operands.
@@ -370,17 +362,8 @@ extension Constant {
   ///
   /// - returns: A constant value representing the product of the two operands.
   public static func multiply(_ lhs: Constant<Signed>, _ rhs: Constant<Signed>, overflowBehavior: OverflowBehavior = .default) -> Constant<Signed> {
-
-    switch overflowBehavior {
-    case .noSignedWrap:
-      return Constant<Signed>(llvm: LLVMConstNSWMul(lhs.llvm, rhs.llvm))
-    case .noUnsignedWrap:
-      return Constant<Signed>(llvm: LLVMConstNUWMul(lhs.llvm, rhs.llvm))
-    case .default:
-      return Constant<Signed>(llvm: LLVMConstMul(lhs.llvm, rhs.llvm))
-    }
+    fatalError("Unsupported")
   }
-
 }
 
 extension Constant where Repr == Unsigned {

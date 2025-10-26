@@ -1,5 +1,4 @@
 #if SWIFT_PACKAGE
-import Glibc
 import cllvm
 #endif
 
@@ -64,7 +63,7 @@ internal func convertType(_ type: LLVMTypeRef) -> IRType {
     var params = [IRType]()
     let count = Int(LLVMCountParamTypes(type))
     let paramsPtr = UnsafeMutablePointer<LLVMTypeRef?>.allocate(capacity: count)
-    defer { free(paramsPtr) }
+    defer { paramsPtr.deallocate() }
     LLVMGetParamTypes(type, paramsPtr)
     for i in 0..<count {
       let ty = paramsPtr[i]!
@@ -89,8 +88,6 @@ internal func convertType(_ type: LLVMTypeRef) -> IRType {
     return VectorType(elementType: elementType, count: count)
   case LLVMMetadataTypeKind:
     return MetadataType(in: context)
-  case LLVMX86_MMXTypeKind:
-    return X86MMXType(in: context)
   case LLVMTokenTypeKind:
     return TokenType(in: context)
   default: fatalError("unknown type kind for type \(type)")

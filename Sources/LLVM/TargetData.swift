@@ -1,5 +1,9 @@
 #if SWIFT_PACKAGE
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
 import Glibc
+#endif
 import cllvm
 #endif
 

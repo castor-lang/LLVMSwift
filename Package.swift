@@ -18,7 +18,10 @@ let package = Package(
   targets: [
     .systemLibrary(
       name: "cllvm",
-      pkgConfig: "llvm"
+      pkgConfig: "cllvm",
+      providers: [
+          .brew(["llvm"]),
+      ],
     ),
     .target(
       name: "llvmshims",
